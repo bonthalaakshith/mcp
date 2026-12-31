@@ -138,10 +138,11 @@ async def chat(request: ChatRequest):
             {
                 "role": "system",
                 "content": (
-                    "You are an AI assistant with access to tools. "
-                    "When the user asks about Kubernetes pods, "
-                    "you must call the get_pods tool. "
-                    "Do not ask for permission."
+                    "You are an AI assistant. "
+                        "Use available tools when required. "
+                        "Use tool results as the only source of truth for employee and Kubernetes records. "
+                        "Never add or invent records that were not returned by a tool. "
+                        "For general questions, answer directly."
 
                 )
             },
