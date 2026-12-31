@@ -5,10 +5,24 @@
 
 trigger:
 - main
+- feature/*
 
 pool:
   vmImage: ubuntu-latest
 
 steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+    displayName: 'set up python '
   - script: echo "Starting Employee Management CI Pipeline"
     displayName: 'Start Pipeline'
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
+    displayName: 'Install Python dependencies'
+  - script: 
+      docker build -t employee-api:$(Build.BuildId)
+    displayName: docker build
+
