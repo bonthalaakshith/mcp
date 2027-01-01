@@ -22,7 +22,23 @@ steps:
       python -m pip install --upgrade pip
       python -m pip install -r requirements.txt
     displayName: 'Install Python dependencies'
-  - script: 
-      docker build -t employee-api:$(Build.BuildId) .
-    displayName: docker build
+  - task: Docker@2
+    displayName: 'Build docker image'
+    inputs:
+      command: build
+      repository: employee-api
+      Dockerfile: '**/Dockerfile'
+      containerRegistry: acr
+      tags: |
+        $(Build.BuildId)
+
+  - task: Docker@2
+    displayName: 'Push Docker Image to ACR'
+    inputs:
+      command: push
+      repository: employee-api
+      containerRegistry: acr
+      tags: |
+        $(Build.BuildId)
+      
 
