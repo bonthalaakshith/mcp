@@ -11,12 +11,10 @@ pool:
   name: Employee-Agent-Pool
 
 steps:
-  - task: UsePythonVersion@0
-    inputs:
-      versionSpec: '3.12'
-    displayName: 'set up python '
-  - script: echo "Starting Employee Management CI Pipeline"
-    displayName: 'Start Pipeline'
+  - script: |
+      python3 --version
+      python3 -m pip --version
+    displayName: 'Check Python'
 
   - script: |
       python -m pip install --upgrade pip
