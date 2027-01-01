@@ -8,7 +8,7 @@ trigger:
 - feature/*
 
 pool:
-  vmImage: Employee-Agent-Pool
+  name: Employee-Agent-Pool
 
 steps:
   - task: UsePythonVersion@0
