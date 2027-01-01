@@ -23,6 +23,6 @@ steps:
       python -m pip install -r requirements.txt
     displayName: 'Install Python dependencies'
   - script: 
-      docker build -t employee-api:$(Build.BuildId)
+      docker build -t employee-api:$(Build.BuildId) .
     displayName: docker build
 
