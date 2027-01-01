@@ -8,7 +8,7 @@ trigger:
 - feature/*
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: Employee-Agent-Pool
 
 steps:
   - task: UsePythonVersion@0
