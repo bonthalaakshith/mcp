@@ -40,5 +40,13 @@ steps:
       containerRegistry: acr
       tags: |
         $(Build.BuildId)
+
+  - task: AzureKeyVault@2
+    displayName: 'Test key vault Acess'
+    inputs:
+        azureSubscription: 'keyvault'
+        KeyVaultName: 'accessi-keyvault'
+        SecretsFilter: 'EmployeeAPIKey'
+        RunAsPreJob: false
       
 
